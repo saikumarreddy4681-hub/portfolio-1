@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 10% 4%;
+    --foreground: 0 0% 98%;
+    --primary: 25 95% 53%;
+    --secondary: 263 85% 65%;
+    --card: 240 10% 7%;
+    --muted: 240 6% 12%;
+    --border: 240 6% 16%;
+  }
+
+  * {
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #09090b;
+    color: #fafafa;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overflow-x: clip;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #f97316, #8b5cf6);
+}
+
+/* OBSIDIAN Editorial Surface System */
+.obsidian-card {
+  background: linear-gradient(160deg, rgba(20, 20, 24, 0.88), rgba(12, 12, 15, 0.94));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.85), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+.obsidian-card-hover {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.obsidian-card-hover:hover {
+  border-color: rgba(249, 115, 22, 0.45);
+  box-shadow: 0 18px 40px -18px rgba(249, 115, 22, 0.22),
+    0 8px 24px -14px rgba(139, 92, 246, 0.16),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
+}
+
+/* Subtle Editorial Section Divider */
+.obsidian-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+}
+
+/* Animated Gradient Text */
+.animate-editorial-gradient {
+  background-size: 200% auto;
+  animation: editorial-flow 8s ease-in-out infinite alternate;
+}
+
+@keyframes editorial-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
